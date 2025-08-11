@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Astral: Romance Cósmico</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;700&family=Dancing+Script:wght@700&display=swap');
+        
+        :root {
+            --deep-purple: #190028;
+            --stardust: #e0d6ff;
+            --nebula-pink: #ff85cb;
+            --cosmic-blue: #85b3ff;
+            --golden-light: #ffd700;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--deep-purple);
+            color: var(--stardust);
+            overflow-x: hidden;
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: twinkle 10s infinite alternate;
+        }
+        
+        @keyframes twinkle {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 100px; }
+        }
+        
+        /* Header cósmico */
+        header {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .cosmic-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(25, 0, 40, 0.8), rgba(133, 179, 255, 0.3));
+            z-index: 1;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            margin: 0;
+            color: var(--golden-light);
+            text-shadow: 0 0 10px var(--nebula-pink);
+            z-index: 2;
+            position: relative;
+            animation: pulse 3s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            z-index: 2;
+            position: relative;
+            max-width: 70%;
+        }
+        
+        /* Coração cósmico */
+        .cosmic-heart {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, var(--nebula-pink) 0%, var(--cosmic-blue) 70%, transparent 80%);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 75%;
+            transform: translate(-50%, -50%);
+            filter: blur(5px);
+            animation: float 7s infinite ease-in-out;
+            z-index: 0;
+        }
+        
+        .cosmic-heart:nth-child(2) {
+            left: 25%;
+            top: 70%;
+            animation-delay: 2s;
+            background: radial-gradient(circle, var(--cosmic-blue) 0%, var(--golden-light) 70%, transparent 80%);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -55%) scale(1.1); }
+        }
+        
+        /* Navegação cósmica */
+        nav {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1.5rem;
+            z-index: 100;
+            background: rgba(25, 0, 40, 0.7);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+        
+        nav a {
+            color: var(--stardust);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--golden-light);
+            background: rgba(255, 216, 0, 0.2);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--golden-light);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 50%;
+        }
+        
+        /* Seções conteúdo */
+        section {
+            padding: 5rem 2rem;
+            min-height: 100vh;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--golden-light);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--golden-light), transparent);
+        }
+        
+        /* Player de música */
+        .music-player {
+            background: rgba(25, 0, 40, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .music-player:hover {
+            transform: translateY(-5px);
+        }
+        
+        .song-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .song-cover {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            margin-right: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .song-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin: 0;
+            color: var(--golden-light);
+        }
+        
+        .song-artist {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--stardust);
+            margin: 0.3rem 0 0;
+            font-weight: 300;
+        }
+        
+        .audio-player {
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .lyrics-excerpt {
+            margin-top: 2rem;
+            font-style: italic;
+            line-height: 1.6;
+            padding: 1.5rem;
+            background: rgba(255, 133, 203, 0.1);
+            border-left: 3px solid var(--nebula-pink);
+            border-radius: 0 10px 10px 0;
+        }
+        
+        /* Seção de poesia */
+        .poetry-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .poem-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .poem-card:hover {
+            transform: translateY(-5px);
+            background: rgba(133, 179, 255, 0.1);
+            box-shadow: 0 10px 25px rgba(133, 179, 255, 0.2);
+        }
+        
+        .poem-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--golden-light);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .poem-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50%;
+            height: 1px;
+            background: var(--golden-light);
+        }
+        
+        .poem-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        /* Galeria cósmica */
+        .gallery-container {
+            position: relative;
+            padding: 2rem 0;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(133, 179, 255, 0.4);
+            z-index: 10;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .add-photo {
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .add-photo::before {
+            content: '+';
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .add-photo:hover {
+            border-color: var(--golden-light);
+            background: rgba(255, 216, 0, 0.1);
+        }
+        
+        /* Efeitos cósmicos */
+        .shooting-star {
+            position: fixed;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--golden-light));
+            transform-origin: left center;
+            animation: shooting 15s linear infinite;
+            opacity: 0;
+            z-index: -1;
+        }
+        
+        @keyframes shooting {
+            0% { transform: translateX(0) translateY(0); opacity: 1; }
+            70% { transform: translateX(100vw) translateY(100vh); opacity: 1; }
+            100% { opacity: 0; }
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(25, 0, 40, 0.7);
+            position: relative;
+        }
+        
+        .cosmic-signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--golden-light);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-text {
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+                max-width: 90%;
+            }
+            
+            nav {
+                padding: 0.8rem 1.5rem;
+                gap: 1rem;
+            }
+            
+            section {
+                padding: 3rem 1rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho cósmico -->
+    <header>
+        <div class="cosmic-overlay"></div>
+        <div class="cosmic-heart"></div>
+        <div class="cosmic-heart"></div>
+        
+        <h1>Seu Astral</h1>
+        <p class="subtitle">Um universo de amor que só você ilumina</p>
+        
+        <!-- Estrelas cadentes -->
+        <div class="shooting-star" style="top: 20%; left: 10%; animation-delay: 2s;"></div>
+        <div class="shooting-star" style="top: 30%; left: 30%; animation-delay: 7s;"></div>
+        <div class="shooting-star" style="top: 40%; left: 50%; animation-delay: 12s;"></div>
+    </header>
+    
+    <!-- Navegação fixa -->
+    <nav>
+        <a href="#musica">Música</a>
+        <a href="#poesia">Poesia</a>
+        <a href="#memorias">Memórias</a>
+    </nav>
+    
+    <!-- Seção Musica -->
+    <section id="musica">
+        <h2>Nosso Astral</h2>
+        
+        <div class="music-player">
+            <div class="song-info">
+                <img src="WhatsApp Image 2025-08-10 at 23.52.29.jpeg" alt="Capa do álbum Seu Astral com fundo azul e dourado e elementos cósmicos" class="song-cover">
+                <div>
+                    <h3 class="song-title">Seu Astral</h3>
+                    <p class="song-artist">Nosso Universo</p>
+                </div>
+            </div>
+            
+            <audio controls class="audio-player">
+                <source src="Jorge & Mateus - Seu Astral - [DVD Ao Vivo em Jurerê] - (Clipe Oficial).mp3" type="audio/mpeg">
+                Eu te amoo 
+            </audio>
+            
+            <div class="lyrics-excerpt">
+                <p>"Esse amor me levou tão alto<br>
+                Tão perto do sol que até esqueci<br>
+                Pra onde eu estava indo<br>
+                Quando eu descobri o seu astral..."</p>
+                
+                <p>"...Descobri o seu astral<br>
+                E nem tudo foi em vão<br>
+                Os meus dias são de paz<br>
+                E as noites de diversão..."</p>
+            </div>
+        </div>
+        
+        <div class="music-desc">
+            <p>Esta música é a trilha sonora do nosso universo particular. Cada nota é como uma estrela que guia nosso caminho. 
+            Quando a ouço, é como se o tempo parasse e só existíssemos nós dois em um planeta feito só de amor.</p>
+            
+            <p>Escolhi esta música porque ela captura aquela sensação de quando nossos olhos se encontraram pela primeira vez - 
+            como se o mundo ao redor tivesse desaparecido e só existisse esse momento, esse sentimento, esse astral que só você irradia.</p>
+        </div>
+    </section>
+    
+    <!-- Seção Poesia -->
+    <section id="poesia">
+        <h2>Poemas do Nosso Universo</h2>
+        
+        <div class="poetry-section">
+            <div class="poem-card">
+                <h3 class="poem-title">Astral</h3>
+                <div class="poem-content">
+                    <p>Tua luz atravessa<br>
+                    meu firmamento escuro<br>
+                    teu riso é cometa<br>
+                    riscando meu futuro</p>
+                    
+                    <p>Teu abraço é órbita<br>
+                    que me mantém girando<br>
+                    nesse cosmo vasto<br>
+                    onde estamos dançando</p>
+                    
+                    <p>Juntos formamos<br>
+                    nossa própria galáxia<br>
+                    onde as estrelas são<br>
+                    promessas de alegria</p>
+                </div>
+            </div>
+            
+            <div class="poem-card">
+                <h3 class="poem-title">Cosmonauta do Teu Sorriso</h3>
+                <div class="poem-content">
+                    <p>Sou cosmonauta<br>
+                    do teu sorriso<br>
+                    exploro cada curva<br>
+                    desse paraíso</p>
+                    
+                    <p>Navego nos teus olhos<br>
+                    como em constelações<br>
+                    descubro novas terras<br>
+                    em nossas emoções</p>
+                    
+                    <p>Me perco voluntário<br>
+                    nesse espaço sideral<br>
+                    onde o tempo é relativo<br>
+                    mas nosso amor é real</p>
+                </div>
+            </div>
+            
+            <div class="poem-card">
+                <h3 class="poem-title">Eclipse de Nós</h3>
+                <div class="poem-content">
+                    <p>Quando nos encontramos<br>
+                    é eclipse total<br>
+                    o mundo desaparece<br>
+                    só sobramos nós</p>
+                    
+                    <p>Tua sombra e minha luz<br>
+                    se fundem no abraço<br>
+                    o universo observa<br>
+                    nosso singular achado</p>
+                    
+                    <p>E depois que passa<br>
+                    o fenômeno cósmico<br>
+                    ficam as marés<br>
+                    do meu coração contigo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Seção de Fotos -->
+    <section id="memorias">
+        <h2>Nosso Diário Cósmico</h2>
+        
+        <div class="gallery-container">
+            <p>Cada foto é um fragmento da nossa história - pedacinhos de tempo que guardamos como se fossem estrelas no céu. 
+            Aqui estão alguns dos nossos momentos mais brilhantes, aqueles que iluminam até os dias mais escuros.</p>
+            
+            <div class="gallery-grid" id="photoGallery">
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2025-08-10 at 23.40.20 (1).jpeg"alt = "Casal olhando para o pôr do sol na praia, silhuetas em contra luz, céu em tons de laranja e rosa">
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2025-08-10 at 23.40.20 (2).jpeg" alt="Dois cafés em mesa de madeira rústica com livros abertos, ambiente acolhedor de cafeteria">
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2025-08-10 at 23.40.20.jpeg" alt="Mãos entrelaçadas mostrando alianças semelhantes, fundo desfocado de natureza">
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2025-08-10 at 23.40.21.jpeg" alt="Casamento com vestido branco longo e terno escuro, cercados por luzes e confete">
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2025-08-10 at 23.52.29.jpeg" alt="Autorretrato divertido de casal fazendo caretas para o espelho">
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2025-08-10 at 23.52.30 (1).jpeg" alt="Viagem em montanhas com vista panorâmica, casal abraçado contra o vento">
+                </div>
+                
+                <div class="gallery-item add-photo" id="addPhotoBtn">
+                    <span>Adicionar nossa foto</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Rodapé -->
+    <footer>
+        <div class="cosmic-signature">Para sempre no seu astral</div>
+        <p class="footer-text">Este universo foi criado especialmente para você. Cada estrela, cada verso, cada momento aqui guardado é um fragmento do que sinto quando penso em nós. Obrigado por iluminar meu caminho e fazer da minha vida uma constelação de momentos especiais. Ass : Yan Emanuel Soares Fortes </p>
+    </footer>
+    
+    <script>
+        // Efeito de estrelas cadentes aleatórias
+        function createShootingStars() {
+            for(let i = 0; i < 5; i++) {
+                const star = document.createElement('div');
+                star.className = 'shooting-star';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 15 + 's';
+                document.body.appendChild(star);
+            }
+            
+            setTimeout(createShootingStars, 15000); // Novas estrelas a cada 15s
+        }
+        
+        // Galeria de fotos
+        document.getElementById('addPhotoBtn').addEventListener('click', function() {
+            const photoInput = document.createElement('input');
+            photoInput.type = 'file';
+            photoInput.accept = 'image/*';
+            photoInput.style.display = 'none';
+            
+            photoInput.addEventListener('change', function(e) {
+                if(e.target.files && e.target.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(event) {
+                        const newPhoto = document.createElement('div');
+                        newPhoto.className = 'gallery-item';
+                        
+                        const img = document.createElement('img');
+                        img.src = event.target.result;
+                        img.alt = "Nova foto do nosso diário cósmico";
+                        
+                        newPhoto.appendChild(img);
+                        
+                        const gallery = document.getElementById('photoGallery');
+                        gallery.insertBefore(newPhoto, gallery.lastElementChild);
+                    }
+                    
+                    reader.readAsDataURL(e.target.files[0]);
+                }
+            });
+            
+            document.body.appendChild(photoInput);
+            photoInput.click();
+            document.body.removeChild(photoInput);
+        });
+        
+        // Efeito parallax no header
+        window.addEventListener('scroll', function() {
+            const scrollValue = window.scrollY;
+            const header = document.querySelector('header');
+            header.style.backgroundPositionY = scrollValue * 0.5 + 'px';
+        });
+        
+        // Inicialização
+        window.addEventListener('DOMContentLoaded', function() {
+            createShootingStars();
+            
+            // Esconde a navegação quando não estiver no topo
+            let lastScroll = 0;
+            const nav = document.querySelector('nav');
+            
+            window.addEventListener('scroll', function() {
+                const currentScroll = window.pageYOffset;
+                
+                if (currentScroll <= 0) {
+                    nav.style.transform = 'translateX(-50%) translateY(0)';
+                    return;
+                }
+                
+                if (currentScroll > lastScroll) {
+                    nav.style.transform = 'translateX(-50%) translateY(100px)';
+                } else {
+                    nav.style.transform = 'translateX(-50%) translateY(0)';
+                }
+                
+                lastScroll = currentScroll;
+            });
+        });
+    </script>
+</body>
+</html>
+
